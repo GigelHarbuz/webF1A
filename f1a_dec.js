@@ -787,7 +787,7 @@ function decodeF1A(inputBytes, opts) {
 // example button
 
 document.getElementById('example').addEventListener('click', async () => {
-  const res = await fetch('example/Jingle_Bells.f1a');        
+  const res = await fetch('http://gigelharbuz.github.io/webF1A/example/Jingle_Bells.f1a');        
   const blob = await res.blob();
   const file = new File([blob], 'Jingle_Bells.f1a');
   const input = document.getElementById('file');
