@@ -785,11 +785,25 @@ function decodeF1A(inputBytes, opts) {
 
 
 // example button
-
+// this one was fixed by AI
 document.getElementById('example').addEventListener('click', async () => {
-  const res = await fetch('http://gigelharbuz.github.io/webF1A/example/Jingle_Bells.f1a');        
-  const blob = await res.blob();
-  const file = new File([blob], 'Jingle_Bells.f1a');
+  const url = 'example/Jingle_Bells.f1a';                 // correct, case-sensitive path on Pages
+  const res = await fetch(url);
+
+  if (!res.ok) {                          // fetch does NOT throw on 404
+    console.error('example fetch failed', res.status, url);
+    return;
+  }
+  const buf = new Uint8Array(await res.arrayBuffer());
+
+  // cheap sanity checks before handing to the decoder
+  if (buf.length < 4) { console.error('example too small', buf.length); return; }
+  // optional: F1A files often (not always) start with the 'F1A' magic
+  const magic = String.fromCharCode(buf[0], buf[1], buf[2]);
+  if (magic !== 'F1A') console.warn('no F1A magic; proceeding anyway', magic);
+
+  const file = new File([buf], 'Jingle_Bells.f1a');
+
   const input = document.getElementById('file');
   const dt = new DataTransfer();
   dt.items.add(file);
