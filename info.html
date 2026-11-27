@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>webF1A audio conversion tool</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0e1116;--panel:#161b22;--line:#262d38;--fg:#e6edf3;--muted:#8b949e;--accent:#4c8dff;--accent2:#3fb950}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;width:100%;max-width:460px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+h1{margin:0 0 4px;font-size:22px;letter-spacing:.2px}
+h1 b{color:var(--accent)}
+.sub{margin:0 0 22px;color:var(--muted);font-size:13px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--line);border-radius:12px;padding:34px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;color:var(--muted)}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(76,141,255,.06);color:var(--fg)}
+.drop .big{font-size:15px;color:var(--fg);font-weight:600}
+.drop .hint{font-size:12px}
+.icon{width:34px;height:34px;opacity:.8}
+input[type=file]{display:none}
+.status{margin:18px 0 0;min-height:20px;font-size:13px;color:var(--muted);text-align:center}
+audio{margin:18px 0 0;width:100%}
+.dl{display:block;text-align:center;margin:16px 0 0;padding:11px;border-radius:10px;background:var(--accent2);color:#04140a;font-weight:600;text-decoration:none;transition:filter .15s}
+.dl:hover{filter:brightness(1.08)}
+.dl[hidden]{display:none}
+.foot{margin-top:20px;text-align:center;color:var(--muted);font-size:11px}
+.example{text-align:center}
+</style>
+</head>
+<body>
+  <main class="card">
+    <a class="sub" href="index.html">Back....</a>
+    <br>
+    <h1>More info</h1>
+    <br>
+    <h2>Where do I get a f1a file??</h2>
+    <p>From dumping a JieLi MCU. This audio format is most present in the non-Bluetooth chips, like the AD14x/15x series.</p>
+    <br>
+    <h2>How was this made?</h2>
+    <p>Reverse engineering of course!</p>
+    <br>
+    <br>
+    <h2>Legal info</h2>
+    <p><b>Example song:</b></p>
+    <span>"Jingle Bells" Kevin MacLeod (incompetech.com)
+    Licensed under Creative Commons: By Attribution 4.0 License</span>
+    <a href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a>
+    <p><b>Privacy:</b></p>
+    <span>This tool does not collect any data from its users. All of the things it does happen locally in the browser.</span>
+    <p><b>Disclaimer:</b></p>
+    <span>This tool and website are not afiliated with Zhuhai Jieli Technology, it is just an educational project for decoding an audio file. This tool is intended for educational purposes only. The creator is not responsible for what you do with it.</span>
+    <br>
+    <br>
+    <span class="sub">made by GigelHarbuz 2026</span>
+</main>
+</body>
+</html>
