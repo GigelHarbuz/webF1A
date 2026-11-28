@@ -1,7 +1,7 @@
 webF1A
 ======
 
-Browser-native converter for JieLi F1A audio to WAV. Single HTML file. No upload, no server, no WASM, no dependencies. Drop a `.f1a`, listen, save a 16-bit PCM mono WAV. Decoder reverse-engineered from JieLi's `f1a.exe`. `TEST.f1a` output matches the reference `out.wav` byte for byte.
+Browser-native converter for JieLi F1A audio to WAV. Single HTML file. No upload, no server, no WASM, no dependencies. Drop a `.f1a`, listen, save a 16-bit PCM mono WAV. Decoder reverse-engineered from JieLi's `f1a.exe`.
 
 ## What F1x is
 
@@ -29,7 +29,7 @@ F1x is JieLi's compact fixed-point audio codec. F1A is the file variant this rea
 
 ### Fixed point
 
-Everything is integer, not float. Explicit rounding, 32x32->64 multiply, `1<<(k-1)` rounding, 64-bit arithmetic shift (`cl>=64 -> sign`, `cl>=32 -> hi>>`, else `shrd`+`sar`), C-style truncation, masked shifts, `int8`/`int16` mantissa+exponent. A bit-exact port has to match this; it's verified byte-for-byte on `TEST.f1a`, and `S000.f1a` (test files from different sources, one from the official encoder, one from a online forum) (16 kHz, `flag4a=1`, noise on) matches in length with tiny noise-path differences.
+Everything is integer, not float. Explicit rounding, 32x32->64 multiply, `1<<(k-1)` rounding, 64-bit arithmetic shift (`cl>=64 -> sign`, `cl>=32 -> hi>>`, else `shrd`+`sar`), C-style truncation, masked shifts, `int8`/`int16` mantissa+exponent. A bit-exact port has to match this; it's verified byte-for-byte on two test files from different sources, one from the official encoder, one from a online forum (16 kHz, `flag4a=1`, noise on) matches in length with tiny noise-path differences.
 
 ## Chips
 
